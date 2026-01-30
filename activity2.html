@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HELLO</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+    }
+
+    
+    .hero {
+        height: 300px;
+        background-image: url(media/landing.jpg);
+        background-attachment: fixed;
+        background-position: center;
+        background-size: cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 40px;
+        font-weight: bold;
+        text-shadow: 2px 2px 5px black;
+    }
+
+    .container {
+        display: flex;
+        padding: 20px;
+    }
+
+   
+    .main {
+        flex: 3;
+        padding-right: 20px;
+    }
+
+    video {
+        width: 100%;
+        max-height: 400px;
+        background: black;
+    }
+
+    .info {
+        margin-top: 10px;
+        font-size: 18px;
+    }
+
+    
+    .event-box {
+        margin-top: 20px;
+        background: #111;
+        color: #00ffcc;
+        padding: 10px;
+        height: 150px;
+        overflow-y: auto;
+        font-family: monospace;
+    }
+
+    
+    .sidebar {
+        flex: 1;
+        background: #fff;
+        border-left: 1px solid #ccc;
+        padding: 10px;
+        display: none;
+    }
+
+    .sidebar h3 {
+        margin-top: 0;
+    }
+
+    .toggle-btn {
+        margin-bottom: 10px;
+        padding: 8px 12px;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+
+<div class="hero">
+    HELLO LUCY
+</div>
+
+
+<div class="container">
+
+   
+    <div class="main">
+        <button class="toggle-btn" onclick="toggleSidebar()">Toggle Sidebar</button>
+
+        <video id="video" controls>
+            <source src="media/Download.mp4" type="video/mp4">
+            Your browser does not support video.
+        </video>
+
+        <div class="info">
+            <p>Status: <strong id="status">Paused</strong></p>
+            <p>Volume: <strong id="volume">100%</strong></p>
+        </div>
+
+        <div class="event-box" id="eventBox">
+            <div>Event Log:</div>
+        </div>
+    </div>
+
+   
+    <div class="sidebar" id="sidebar">
+        <h3>Suggested Videos</h3>
+        <ul>
+            <li>Video 1</li>
+            <li>Video 2</li>
+            <li>Video 3</li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+    const video = document.getElementById("video");
+    const statusText = document.getElementById("status");
+    const volumeText = document.getElementById("volume");
+    const eventBox = document.getElementById("eventBox");
+    const sidebar = document.getElementById("sidebar");
+
+    function logEvent(message) {
+        const div = document.createElement("div");
+        div.textContent = message;
+        eventBox.appendChild(div);
+        eventBox.scrollTop = eventBox.scrollHeight;
+    }
+
+    video.addEventListener("play", function () {
+        statusText.textContent = "Playing";
+        logEvent("PLAY event fired");
+    });
+
+    video.addEventListener("pause", function () {
+        statusText.textContent = "Paused";
+        logEvent("PAUSE event fired");
+    });
+
+    video.addEventListener("ended", function () {
+        statusText.textContent = "Ended";
+        logEvent("ENDED event fired");
+    });
+
+    video.addEventListener("volumechange", function () {
+        const vol = Math.round(video.volume * 100);
+        volumeText.textContent = vol + "%";
+        logEvent("VOLUME CHANGE event fired: " + vol + "%");
+    });
+
+   
+    function toggleSidebar() {
+        sidebar.style.display =
+            sidebar.style.display === "none" || sidebar.style.display === ""
+            ? "block"
+            : "none";
+    }
+</script>
+
+</body>
+</html>
